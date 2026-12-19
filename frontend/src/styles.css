@@ -2,6 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
+
 :root {
   font-family:
     Inter,
@@ -1241,4 +1242,71 @@ select {
   .empty {
     padding: 39px 20px;
   }
+}
+
+/* Shared enterprise palette; preserve the existing layout and interactions. */
+:root { color: #172b43; background: #f1f5f9; }
+.sidebar { background: #102239; color: #f8fafc; border-color: #233c58; }
+.brand-period { color: #5eead4; }
+.brand-mark, .button.primary { background: #0f766e; border-color: #0f766e; }
+.button.primary:hover { background: #115e59; border-color: #115e59; }
+.workspace-label, .sidebar-footer div > span { color: #b1c2d4; }
+nav button { color: #d1dfec; }
+nav button.active, nav button:hover { background: #23435b; color: #99f6e4; }
+.nav-count { background: #355269; color: #fff; }
+.sidebar-tip, .intro-banner, .topbar-note, .eyebrow { display: none; }
+.sidebar-footer { margin-top: auto; border-color: #355269; }
+.avatar { background: #24445b; border-color: #42647a; color: #fff; }
+.topbar, .section-card, .stat-card, dialog { border-color: #d7e0e9; }
+h1, h2, h3, .meeting-info h3, .task-description, .modal-heading, .stat-card > strong { color: #172b43; }
+.page-heading p, .breadcrumb, .breadcrumb strong, .stat-top, .stat-card > p,
+.section-footer, .meeting-info > span, .form-intro, .empty p, .draft-intro p,
+.notes-caption, .draft-item-heading, .page-loading, .filters > span { color: #52657a; }
+.text-button { color: #0f766e; }
+label { color: #334155; font-size: 12px; }
+input:not(.search input), textarea, select { color: #172b43; background: #fff; border-color: #b7c6d5; }
+input::placeholder, textarea::placeholder { color: #64748b; }
+input:focus, textarea:focus, select:focus { border-color: #0f766e; box-shadow: 0 0 0 3px #0f766e22; }
+button:focus-visible, a:focus-visible { outline-color: #14b8a6; }
+thead { background: #f1f5f9; }
+th { color: #475569; font-size: 11px; font-weight: 650; }
+td { color: #40536a; font-size: 12px; border-color: #e2e8f0; }
+.task-description { font-size: 13px; }
+.task-description.done { color: #64748b; }
+.status-text { font-size: 11px; color: #8a530b; }
+.status-text.completed { color: #166534; }
+.status-button { color: #64748b; }
+.status-button.completed { color: #0f766e; }
+.missing { color: #80540c; font-size: 11px; }
+.badge { font-size: 11px; }
+.badge.high, .rose { color: #9f1239; background: #fff1f2; }
+.badge.medium, .amber { color: #854d0e; background: #fef9c3; }
+.badge.low, .green { color: #166534; background: #dcfce7; }
+.badge.neutral, .badge.unspecified, .count-badge { color: #475569; background: #e8eef4; }
+.icon-button { color: #52657a; }
+.stats-grid { grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); }
+.stat-card { box-shadow: 0 2px 5px #10223906; }
+.section-card { box-shadow: 0 2px 8px #10223905; }
+.error { color: #9a3412; border-color: #fdba74; background: #fff7ed; }
+.notice { color: #166534; border-color: #86efac; background: #f0fdf4; }
+.overdue-label { display: block; margin-top: 5px; font-weight: 650; font-size: 11px; color: #be123c; }
+.recorder { margin-top: 16px; padding: 12px; background: #f1f5f9; border: 1px solid #d7e0e9; border-radius: 7px; }
+.record-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.record-controls strong { color: #9f1239; }
+.recorder p, .allocation-caption { color: #475569; font-size: 12px; line-height: 1.6; margin-top: 8px; }
+.recorder .error { margin: 10px 0 0; }
+.allocation-body { padding: 18px 22px; }
+.participant-form { display: flex; align-items: end; gap: 12px; margin: 16px 0; }
+.participant-form label { margin: 0; flex: 1; max-width: 350px; }
+.participant-form button { margin-bottom: 1px; }
+progress { width: 90px; height: 9px; accent-color: #0f766e; }
+[aria-pressed="true"] { font-weight: 750; text-decoration: underline; }
+dialog { color: #172b43; }
+@media (max-width: 760px) {
+  .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sidebar { flex-wrap: wrap; }
+  .sidebar-footer { display: none; }
+  .allocation-body { padding: 14px; }
+  .participant-form { flex-wrap: wrap; }
+  .notes-actions { flex-wrap: wrap; }
 }

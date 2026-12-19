@@ -25,6 +25,7 @@ import {
   PanelsTopLeft,
 } from "lucide-react";
 import "./styles.css";
+import { Recorder, ParticipantAllocation } from "./enhancements.jsx";
 
 const today = () => new Date().toLocaleDateString("en-CA");
 const emptyTask = () => ({
@@ -263,6 +264,8 @@ function App() {
   }
   const pending = tasks.filter((t) => t.status === "pending").length;
   const completed = tasks.length - pending;
+  const overdue = tasks.filter(t => t.status !== "completed" && t.due_date && t.due_date < today()).length;
+  const unassigned = tasks.filter(t => !t.assignee?.trim()).length;
   const high = tasks.filter(
     (t) => t.priority === "high" && t.status === "pending",
   ).length;
@@ -350,6 +353,7 @@ function App() {
               </td>
               <td>
                 <Missing value={t.due_date} date />
+                {t.status !== "completed" && t.due_date && t.due_date < today() && <span className="overdue-label">Overdue</span>}
               </td>
               <td>
                 <Priority value={t.priority} />
@@ -560,6 +564,8 @@ function App() {
                         tone: "rose",
                         note: "Needs your attention",
                       },
+                      { label: "Overdue tasks", count: overdue, icon: TriangleAlert, tone: "rose", note: "Pending past their deadline" },
+                      { label: "Unassigned tasks", count: unassigned, icon: ListTodo, tone: "amber", note: "An owner has not been specified" },
                     ].map(({ label, count, icon: Icon, tone, note }) => (
                       <div className="stat-card" key={label}>
                         <div className="stat-top">
@@ -950,6 +956,7 @@ function MeetingWorkspace({
     [date, setDate] = useState(meeting.meeting_date);
   const [drafts, setDrafts] = useState([]),
     [extracted, setExtracted] = useState(false);
+  const [transcriptOverflow, setTranscriptOverflow] = useState("");
   const dirty =
     notes !== meeting.raw_notes ||
     title !== meeting.title ||
@@ -1054,6 +1061,12 @@ function MeetingWorkspace({
               <span>{notes.length.toLocaleString()} / 30,000 characters</span>
               <span>Changes are saved when you extract.</span>
             </div>
+            <Recorder disabled={busy} onText={text => setNotes(current => {
+              const appended = `${current}${current ? "\n\n" : ""}${text}`;
+              if (appended.length > 30000) { setTranscriptOverflow(text); return current; }
+              return appended;
+            })} />
+            {transcriptOverflow && <label>Transcription exceeds the notes limit. Copy this text before leaving.<textarea readOnly value={transcriptOverflow} /></label>}
             <div className="notes-actions">
               <button
                 className="button"
@@ -1214,16 +1227,7 @@ function MeetingWorkspace({
           </form>
         </section>
       </div>
-      <section className="section-card saved-tasks">
-        <div className="section-heading">
-          <div className="section-title">
-            <CheckCheck size={18} />
-            <h2>Saved action items</h2>
-            <span className="count-badge">{tasks.length}</span>
-          </div>
-        </div>
-        {taskTable(tasks, true)}
-      </section>
+      <ParticipantAllocation meetingId={meeting.id} tasks={tasks} api={api} action={action} busy={busy} taskTable={taskTable} />
     </>
   );
 }

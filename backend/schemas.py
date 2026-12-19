@@ -72,3 +72,12 @@ class TaskOut(TaskDraft):
     meeting_id: int
     status: Status
     created_at: datetime
+
+
+class ParticipantCreate(StrictModel):
+    name: Assignee
+
+
+class ParticipantOut(ParticipantCreate):
+    id: int
+    meeting_id: int
