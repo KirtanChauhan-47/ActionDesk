@@ -8,8 +8,12 @@ load_dotenv()
 url = os.getenv("DATABASE_URL", "")
 if not url:
     raise RuntimeError("Set DATABASE_URL in .env before starting ActionDesk.")
-if url.startswith("postgres://"):
-    url = url.replace("postgres://", "postgresql://", 1)
+# SQLAlchemy 2.1 defaults to psycopg 3; production installs psycopg2-binary.
+# Select that driver explicitly for both standard PostgreSQL URL schemes.
+for prefix in ("postgres://", "postgresql://"):
+    if url.startswith(prefix):
+        url = url.replace(prefix, "postgresql+psycopg2://", 1)
+        break
 engine = create_engine(url, pool_pre_ping=True, **(
     {"connect_args": {"check_same_thread": False}} if url.startswith("sqlite") else {}
 ))
